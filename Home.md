@@ -2,7 +2,7 @@ Welcome to the javocsoft-toolbox wiki!
 
 #Index#
 
-* [Modulo de Facebook (Login)](#Facebook Module - Login)
+* [[Modulo de Facebook (Login)|#Facebook Module - Login]]
 * Google Play Services Modules:
     * Ads (AdMob)
     * GCM (Google Cloud Messaging)
@@ -454,5 +454,4 @@ Usage:
           
     Unzipper d = new Unzipper(zipFile, unzipLocation, true);
     d.unzip();
-
 
