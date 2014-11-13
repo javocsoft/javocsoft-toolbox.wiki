@@ -172,31 +172,35 @@ package es.javocsoft.android.lib.toolbox.gcm.send.
 
 ####Create your Project####
 
-1. Go to http://console.developers.google.com and log in. Locate the "Create Project" button and press it to create a new one.
+1. Go to http://console.developers.google.com and log in. Locate the "Create Project" button and press it to create a new one.  
 ![GCM - Google Cloud API - Step1](http://oi58.tinypic.com/292yb9v.jpg)
-2. Set your project name in the window that appears  and press "Create" button. Now Google will process the request, it can take some time. 
-When Google Cloud Console finishes, it will show a verification mark in the bottom right corner.
-
-3. Save the "Project Number" number somewhere. This number will be used in your Android application to tell it from which apps can receive notifications.
+2. Set your project name in the window that appears  and press "Create" button. Now Google will process the request, it can take some time.  
+![GCM - Google Cloud API - Step2](http://i57.tinypic.com/2yk02f4.png)
+When Google Cloud Console finishes, it will show a verification mark in the bottom right corner.  
+![GCM - Google Cloud API - Step3](http://i58.tinypic.com/2mw5lkx.png)
+3. Save the "Project Number" number somewhere. This number will be used in your Android application to tell it from which apps can receive notifications.  
+![GCM - Google Cloud API - Step4](http://i57.tinypic.com/n3ub95.png)
 
 ####Enable GCM in your project####
 
 Now, we need to enable the Google Cloud Messaging system in order to be able to send and receive notifications in our application. To do so:
 
-Go to "APIs & auth" section and select "APIs" option. Locate the "Google Cloud Messaging for Android" API and activate it by pressing the ON/IOFF button. 
+Go to "APIs & auth" section and select "APIs" option. Locate the "Google Cloud Messaging for Android" API and activate it by pressing the ON/IOFF button.  
+
+![GCM - Google Cloud API - Step5](http://i59.tinypic.com/2qa44za.png)
 
 ####Generate Keys to send notifications from your server####
 
 These keys will allow us to send notifications to our Apps by using the Google Cloud Messaging API. To get this key:
 
-1. Go to "APIs & auth" -> "Credentials" and press the button "Create new key".
-
-2. Select "Server key" if we are going to send notification within a server application, that is our case.
-
-3. Just put now the IP address or the subnet of the server that your are going to use to send the notifications to your application.
-
-4. Once done, we shoukd see a new informative box like this:
-
+1. Go to "APIs & auth" -> "Credentials" and press the button "Create new key".  
+![GCM - Google Cloud API - Step6](http://i58.tinypic.com/2bv8t3.png)
+2. Select "Server key" if we are going to send notification within a server application, that is our case.  
+![GCM - Google Cloud API - Step7](http://i59.tinypic.com/f4p4t4.png)
+3. Just put now the IP address or the subnet of the server that your are going to use to send the notifications to your application.  
+![GCM - Google Cloud API - Step8](http://i60.tinypic.com/2gvkf4l.png)
+4. Once done, we shoukd see a new informative box like this:  
+![GCM - Google Cloud API - Step9](http://i60.tinypic.com/2j46hyc.png)  
 Save the API KEY somewhere. This is your key for sending notifications.
 
 ####Prepare your application####
