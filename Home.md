@@ -455,9 +455,11 @@ This class allows notifying to Android about a new image so it can appear in the
 
 Use this class to unzip a file.
 
-Usage:
-    String zipFile = Environment.getExternalStorageDirectory() + "/files.zip"; 
-    String unzipLocation = Environment.getExternalStorageDirectory() + "/unzipped/"; 
-          
+###Usage##
+
+    String zipFile = Environment.getExternalStorageDirectory() + "/files.zip";
+    String unzipLocation = Environment.getExternalStorageDirectory() + "/unzipped/";  
+    
+    //Unzip      
     Unzipper d = new Unzipper(zipFile, unzipLocation, true);
     d.unzip();
