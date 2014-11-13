@@ -1,0 +1,458 @@
+Welcome to the javocsoft-toolbox wiki!
+
+#Index#
+
+* [Modulo de Facebook (Login)](#Facebook Module - Login)
+* Google Play Services Modules:
+    * Ads (AdMob)
+    * GCM (Google Cloud Messaging)
+    * Campañas de Google Analytics (v4)
+* SMS related:
+    * SMS Observer - SMSObserver.java. Allows to be aware of sent/received SMS messages.
+    * CMT Short-number Information - CMTShortNumberInformation.java. Allows to know if a short number or text comes from a  Premium/Subscription service and its price. 
+    * CMT Info Helper - CMTInfoHelper.java. Allows to know the owner company of a given short-number.
+* Media Scanner Notifier - MediaScannerNotifier.java. Allows to tell Android about an image so it appears in the gallery.
+* Unzipper - Unzipper.java. Allows to unzip a zipped file.
+
+##Facebook Module - Login##
+
+###Useful links###
+* [Facebook Login](https://developers.facebook.com/docs/android/login-with-facebook/v2.1)  
+* [Facebook - Getting Started](https://developers.facebook.com/docs/android/getting -started/)  
+* [Facebook Permissions](https://developers.facebook.com/docs/facebook-login/permissions/v2.1)  
+
+###Create Facebook Application###
+
+Create your Application in the Facebook developer portal at https://developers.facebook.com/, configure it properly. Save the facebook application id.
+
+###Prepare your application###
+
+####Edit AndroidManifest.xml####
+
+Add in the "application" XML tag the following:
+
+    <meta-data android:name="com.facebook.sdk.ApplicationId" android:value="@string/fb_app_id" />  
+    <activity android:name="com.facebook.LoginActivity" />  
+
+And before the "application" XML tag the required permissions:
+
+    <uses-permission android:name="android.permission.INTERNET"/>  
+
+####Set your Facebook Application id####
+
+In your "strings.xml" file add a new string called "fb_app_id" containing the id of the application in Facebook Developer portal <https://developers.facebook.com/>.
+
+####Decide where to put the Facebook Login in your Activity####
+
+Paste the layout code bellow in your activity layout where you want it:
+
+    <fragment android:id="@+id/fbLoginFragment"
+          android:name="es.javocsoft.android.lib.toolbox.facebook.FacebookLoginFragment"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"          
+          tools:layout="@layout/fragment_fb_logn" />
+
+####Iniitialize the Facebook Login Button####
+
+To do so you must:
+
+* Create a login action listener by creating a class extending FacebookLoginFragment.OnLoginActionCallback, implementing the required methods.
+* Create a logout action listener by creating a class extending FacebookLoginFragment.OnLogoutActionCallback, implementing the required methods.
+* Add in your Activity's onCreate:
+
+    FragmentManager fragmentManager = getSupportFragmentManager();
+    FacebookLoginFragment fbLoginFragment = (FacebookLoginFragment)    
+    fragmentManager.findFragmentById(R.id.fbLoginFragment);
+    fbLoginFragment.initialize("public_profile,email", <login_action_listener>, <logout_action_listener>);
+
+Whenever you need to show the Facebook Login button follow this step.
+
+##Ads Module##
+
+###Generate your banners and interstitial###
+
+Generate your Ads configuration in the AdMob portal at <https://apps.admob.com/>
+(to do so you need to have an AdSense, <http://www.adsense.com>, account and also an 
+AdWords, <https://adwords.google.com>, accounts properly configured)
+
+Save the banner and interstitial ids.
+
+###Prepare your application###
+
+####Edit AndroidManifest.xml####
+
+Add in the "application" XML tag the following:
+
+    <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version"/>
+    <meta-data android:value="true" android:name="ADMOB_ALLOW_LOCATION_FOR_ADS" />
+    <activity android:name="com.google.android.gms.ads.AdActivity" android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"  android:theme="@android:style/Theme.Translucent" />
+
+And before "application" XML tag the required permissions:
+
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+
+####Create a Fragment extending AdFragment and set your AdMob Banner Id####
+
+Create a class called for example "your.package.MyAdsFragment" and modify the onCreateView() method:
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                  Bundle savedInstanceState) {
+                                
+              //Set your AdMob banner id.
+              super.setAdUnitId("ca-app-pub-XXXX/XXXXX" );
+                                
+              return super .onCreateView(inflater, container, savedInstanceState );
+    }
+
+####Decide where to put the Banner in your Activity####
+
+Paste the layout code bellow, for example, in a Relative Layout, in the bottom:
+
+    <fragment android:id="@+id/adFragment"
+          android:name="your.package.MyAdsFragment"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_alignParentBottom="true"
+          tools:layout="@layout/fragment_ad" />
+
+Be sure to set correctly the rest of elements of the layout. One has to have:
+
+    android:layout_above="@+id/adFragment"
+
+####Show the banner####
+
+First, put in your onCreate() method: 
+
+    FragmentManager fragmentManager = getSupportFragmentManager();
+    ads = (AdFragment) fragmentManager.findFragmentById(R.id.adFragment);
+
+And finally, in your onResume() method:
+
+    ads.showAds();
+
+####Hide the banner####
+
+Simply, use::
+
+    ads.hideAds();
+
+####Show an Interstitial####
+
+It is quite easy, just put this line when you want it:
+
+    AdInterstitial.getInstance().requestInterstitial("<your_admob_interstitial_id>", this);
+
+####Notes####
+
+You can use the "ca-app-pub-3940256099942544/6300978111" ads unit id just for testing.
+
+####Useful Links####
+
+[Google Ads - Quick-Start](https://developers.google.com/mobile-ads-sdk/docs/admob/android/quick-start)
+  
+
+##Google Cloud Messaging (GCM) Module##
+
+You must follow the following steps:
+
+1. Configure your application in Google Cloud Console
+  1. Create a project for your application .
+  2. Activate the Google cloud Messaging.
+  3. Generate Keys to send notifications from your server.
+2. Prepare your application.
+  1. Prepare AndroidManifest.xml.
+  2. Prepare your code.
+  3. Use the included GCM Delivery Java classes to send notification under the 
+package es.javocsoft.android.lib.toolbox.gcm.send.
+
+
+###Configure your application in Google Cloud Console###
+
+####Create your Project####
+
+1. Go to http://console.developers.google.com and log in. Locate the "Create Project" button and press it to create a new one.
+
+2. Set your project name in the window that appears  and press "Create" button. Now Google will process the request, it can take some time. 
+When Google Cloud Console finishes, it will show a verification mark in the bottom right corner.
+
+3. Save the "Project Number" number somewhere. This number will be used in your Android application to tell it from which apps can receive notifications.
+
+####Enable GCM in your project####
+
+Now, we need to enable the Google Cloud Messaging system in order to be able to send and receive notifications in our application. To do so:
+
+Go to "APIs & auth" section and select "APIs" option. Locate the "Google Cloud Messaging for Android" API and activate it by pressing the ON/IOFF button. 
+
+####Generate Keys to send notifications from your server####
+
+These keys will allow us to send notifications to our Apps by using the Google Cloud Messaging API. To get this key:
+
+1. Go to "APIs & auth" -> "Credentials" and press the button "Create new key".
+
+2. Select "Server key" if we are going to send notification within a server application, that is our case.
+
+3. Just put now the IP address or the subnet of the server that your are going to use to send the notifications to your application.
+
+4. Once done, we shoukd see a new informative box like this:
+
+Save the API KEY somewhere. This is your key for sending notifications.
+
+####Prepare your application####
+
+Depending of the used IDE you have two options:
+
+* Android Studio.
+**You need to add these lines to the file "build.gradle" in your "app" module.
+    compile 'com.google.android.gms:play-services:5.2.08'
+    compile files('libs/javocsoft_toolbox.jar')
+...the "javocsoft-toolbox.jar" must be copied into the libs folder.
+* Eclipse.
+** Add "javocsoft-toolbox.jar" to the libs folder.
+
+#####Prepare AndroidManifest.xml#####
+
+Add before "application" XML tag the required permissions:
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    
+    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
+
+    <permission android:name="<your_application_package>.permission.C2D_MESSAGE" android:protectionLevel="signature" />
+    <uses-permission android:name="<your_application_package>.permission.C2D_MESSAGE" />
+     
+And in "application" XML tag the following:
+
+    <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version" />
+    <receiver android:name="es.javocsoft.android.lib.toolbox.gcm.core.CustomGCMBroadcastReceiver" android:permission="com.google.android.c2dm.permission.SEND" >
+       <intent-filter>
+          <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+          <category android:name="<your_application_package>" />
+       </intent-filter>
+    </receiver>
+    <service android:name="es.javocsoft.android.lib.toolbox.gcm.core.GCMIntentService" />
+
+Where "your_application_package" is the package of your Android application.
+
+#####Prepare your code#####
+
+Declare these variables in your Main class:
+
+    //GCM Module -------------------------------------------------------------------------------
+    private NotificationModule notificationModule;
+    private CustomNotificationReceiver notReceiver;
+    private final String gcmAppSenderId = "749614828866";
+    //END GCM Notification Module --------------------------------------------------------------
+
+Put in method onCreate() the following:
+
+        //GCM Module -------------------------------------------------------------------------------
+        final boolean multipleNotifications = false;
+        final String groupNotificationsKey = "basetestapp";
+
+        notificationModule = NotificationModule.getInstance(this, EnvironmentType.SANDBOX,
+                                    gcmAppSenderId,
+                                    new GCMRegCallback(),
+                                    new GCMNotOpenCallback(),
+                                    new GCMUnregCallback(),
+                                    new GCMNotReceivedCallback(),
+                                    multipleNotifications,
+                                    groupNotificationsKey);
+        if(notReceiver==null) {
+            notReceiver = new CustomNotificationReceiver();
+            registerReceiver(notReceiver,
+                    new IntentFilter(NotificationModule.NEW_NOTIFICATION_ACTION));
+        }
+        //END GCM Notification Module --------------------------------------------------------------
+
+In your onResume() method:
+
+       //GCM Module -------------------------------------------------------------------------------
+        try {
+            notificationModule.gcmRegisterDevice(this,"Testing GCM", MainActivity.class);
+        } catch (GCMException e) {
+            Log.e(NotificationModule.TAG, "Error registering with GCM: " + e.getMessage() + ".", e);
+        }
+        notificationModule.gcmCheckForNotificationReceival(this, getIntent());
+        //END GCM Notification Module --------------------------------------------------------------
+
+Also in onNewIntent() method:
+
+        //GCM Module -------------------------------------------------------------------------------
+        notificationModule.gcmCheckForNotificationReceival(this, intent);
+        //END GCM Notification Module --------------------------------------------------------------
+
+And finally, in onDestroy() method:
+
+        //GCM Module -------------------------------------------------------------------------------
+        unregisterReceiver(notReceiver);
+        //END GCM Notification Module --------------------------------------------------------------
+
+Now, to handle GCM events:
+
+* On new Notification Received -> Event class: GCMIntentService.OnNewNotificationCallback
+* On Notification Opened -> Event class: CustomNotificationReceiver.OnAckCallback
+* On Registration with GCM -> Event class: GCMIntentService.OnRegistrationCallback
+* On Unregistration from GCM -> Event class: GCMIntentService.OnUnregistrationCallback
+
+Create your event classes by extending the specified event classes. The implemented event classes are set
+when the Notification module is initialized.
+
+####Notes####
+
+The notification content must be sent through GCM under a key called "message".
+
+####Useful Links####
+
+[GCM - Client](https://developer.android.com/google/gcm/client.html)  
+[GCM - Advanced](http://developer.android.com/google/gcm/adv.html)  
+[GCM - Server](Server - Send: https://developer.android.com/google/gcm/http.html)  
+[GCM - Server - Error Codes](https://developer.android.com/google/gcm/http.html#error_codes)  
+
+
+##Google Analytics Campaigns & Tracking##
+
+<b>Note</b>: This only work if the application is installed through the Google Play application.
+
+###Prepare your application###
+
+####Edit AndroidManifest.xml####
+
+Add before "application" XML tag the required permissions:
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+And in "application" XML tag the following:
+
+     <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version" />
+     <meta-data android:name="com.google.android.gms.analytics.globalConfigResource" android:resource="@xml/app_tracker"/>
+
+     <service android:name="com.google.android.gms.analytics.CampaignTrackingService" />
+        <receiver android:name="es.javocsoft.android.lib.toolbox.analytics.CustomCampaignTrackingReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.vending.INSTALL_REFERRER" />
+        </intent-filter>
+     </receiver>
+
+####Analytics Configuration file####
+
+Create the Analytics configuration file in a folder called "<b>app_tracker.xml</b>" under your "res" folder containing:
+
+    <?xml version="1.0" encoding="utf-8"?>
+    <resources>
+        <!--  The following value should be replaced with correct property id. -->
+        <string name="ga_trackingId">UA-56430215-1</string>
+
+        <integer name="ga_sessionTimeout">300</integer>
+        <bool name="ga_autoActivityTracking">true</bool>
+        <bool name="ga_reportUncaughtExceptions">true</bool>
+
+        <!-- The screen names that will appear in reports -->
+        <screenName name="es.javocsoft.basetestapp.MainActivity">MainActivity</screenName>
+    </resources>
+
+####Generate your application campaign####
+
+You can generate a campaign URL by using the Google provide tool [Google Campaign URL Tool](https://developers.google.com/analytics/devguides/collection/android/v4/campaigns?hl=es#google-play-url-builder>)
+
+####Testing###
+
+You can test easily if all the system is well mounted by executing from the shell or prompt:
+
+     adb shell am broadcast
+                  -a com.android.vending.INSTALL_REFERRER
+                  -n es.javocsoft.basetestapp/es.javocsoft.basetestapp.CustomCampaignTrackingReceiver
+                  --es "referrer" "utm_source%3Dfacebook%26utm_medium%3Dbanner%26utm_content%3Dbanner1%26utm_campaign%3DcampaignOne"
+
+..if the test goes well an output like this should be seen:
+
+    Broadcasting: Intent { act=com.android.vending.INSTALL_REFERRER cmp=es.javocsoft.basetestapp/.CustomCampaignTrackingReceiver (has extras) }
+    Broadcast completed: result=0
+
+####Execute something when Campign data is received####
+
+You can also do something with the received campaign info. To do so, just create a class that extends CustomCampaignTrackingReceiver.OnProcessCampaignDataCallback and implement the class methods.
+
+###Tracking of application events in Analytics###
+
+In the activity that you want to track, put in onStart():
+
+     GoogleAnalytics.getInstance(this).reportActivityStart(this);
+
+And finally, in onStop():
+
+     GoogleAnalytics.getInstance(this).reportActivityStop(this);
+
+###Useful Links###
+
+[Usage](https://developer.android.com/reference/com/google/android/gms/analytics/GoogleAnalytics.html)  
+
+[Android Campaigns](https://developers.google.com/analytics/devguides/collection/android/v4/campaigns?hl=es)  
+[Android Analytics](https://developers.google.com/analytics/devguides/collection/android/v4/?hl=es)  
+
+[iOS Campaigns](https://developers.google.com/analytics/devguides/collection/ios/v3/?hl=es)  
+[iOS Analytics](https://developers.google.com/analytics/devguides/collection/ios/v3/campaigns?hl=es)  
+
+[How To Test](https://developers.google.com/analytics/solutions/testing-play-campaigns?hl=es)  
+[Analytics Tracker Class](https://developer.android.com/reference/com/google/android/gms/analytics/Tracker.html)  
+[Analytics Protocol Parameters Reference](https://developers.google.com/analytics/devguides/collection/protocol/v1/parameters)  
+[Issues](https://code.google.com/p/analytics-issues/issues/list?q=label:Component-MobileTracking)  
+     
+
+##SMS Observer##
+
+The <b>device must have telephony capabilities</b> in order to be able to sent/receive SMSs.  
+
+This class allows to be able of doing something when a new SMS is received or sent. To use it, simply initialize it by using this piece of code:
+
+    Handler smsHandler = new Handler();      
+    if(ToolBox.device_isHardwareFeatureAvailable(this, PackageManager.FEATURE_TELEPHONY)){
+        smsObserver = new SMSObserver(smsHandler, getApplicationContext(), <b>msgReceivedCallback</b>, <b>msgSentCallback</b>);              
+        ContentResolver mContentResolver = getContentResolver();
+        mContentResolver.registerContentObserver(Uri.parse("content:// sms/"),true, smsObserver);
+    }
+
+The object <b>msgReceivedCallback</b> and <b>msgSentCallback</b> are classes that must implement <i>SMSObserver.SMSRunnableTask</i> class. Whenever a SMS is received/sent, these two classes will allow you to do something. SMSRunnableTask provides you with the SMS data and context.
+
+
+##CMT Info Helper##
+
+By using this class you will be able to get the owner company info for the given short-number. To use it follow these steps:
+
+1. Get an iinstance of the class:
+    CMTInfoHelper cmtInfoHelper = CMTInfoHelper.getInstance(this, cmtInfoReceivedCallback); 
+
+...you can also get an instance that will keep updated the downloaded info from the CMT:
+
+    CMTInfoHelper cmtInfoHelper = CMTInfoHelper.getInstance(this, cmtInfoReceivedCallback, true, 1440);
+2. Once instantiated it will download the information from the official CMT page. To get the number information just use:
+    Map<String,String> cmtSNInfo = cmtInfoHelper.getShortNumbersInformation();
+    String company = cmtSNInfo.get("795XXX");
+
+The class saves in shared preferences the list, just in case no internet is not available when applications starts.
+
+##Media Scanner Notifier##
+
+This class allows notifying to Android about a new image so it can appear in the Gallery. To use simply:
+
+     String res = "path to the resource";
+     String filePath = getFileStreamPath(res).getAbsolutePath();
+     new MediaScannerNotifier(context,filePath,"image/*", false);
+
+
+##Unzipper##
+
+Use this class to unzip a file.
+
+Usage:
+    String zipFile = Environment.getExternalStorageDirectory() + "/files.zip"; 
+    String unzipLocation = Environment.getExternalStorageDirectory() + "/unzipped/"; 
+          
+    Unzipper d = new Unzipper(zipFile, unzipLocation, true);
+    d.unzip();
+
+
