@@ -425,17 +425,20 @@ The object <b>msgReceivedCallback</b> and <b>msgSentCallback</b> are classes tha
 
 ##CMT Info Helper##
 
-By using this class you will be able to get the owner company info for the given short-number. To use it follow these steps:
+By using this class you will be able to get the owner company info for the given short-number. The information is obtained from the official CMT web page at <http://www.cmt.es>.  
 
-1. Get an iinstance of the class:
-    CMTInfoHelper cmtInfoHelper = CMTInfoHelper.getInstance(this, cmtInfoReceivedCallback); 
+###Usage###
 
-...you can also get an instance that will keep updated the downloaded info from the CMT:
+Get an instance of the class:  
 
-    CMTInfoHelper cmtInfoHelper = CMTInfoHelper.getInstance(this, cmtInfoReceivedCallback, true, 1440);
-2. Once instantiated it will download the information from the official CMT page. To get the number information just use:
-    Map<String,String> cmtSNInfo = cmtInfoHelper.getShortNumbersInformation();
-    String company = cmtSNInfo.get("795XXX");
+    CMTInfoHelper cmtInfoHelper = CMTInfoHelper.getInstance(this, cmtInfoReceivedCallback);
+    //you can also get an instance that will keep updated the downloaded info from the CMT:  
+    //CMTInfoHelper cmtInfoHelper = CMTInfoHelper.getInstance(this, cmtInfoReceivedCallback, true, 1440);  
+
+Once instantiated, it will download the information from the official CMT page. To get the number information just use:  
+
+    Map<String,String> cmtSNInfo = cmtInfoHelper.getShortNumbersInformation();  
+    String company = cmtSNInfo.get("795XXX");  
 
 The class saves in shared preferences the list, just in case no internet is not available when applications starts.
 
