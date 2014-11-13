@@ -1,5 +1,3 @@
-Welcome to the javocsoft-toolbox wiki!
-
 #Index#
 
 * [Facebook Module - Login](#facebook-module---login)
