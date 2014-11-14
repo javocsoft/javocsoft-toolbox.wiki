@@ -7,7 +7,8 @@
 
 <b>Contact</b>  
 
-javocsoft@gmail.com
+javocsoft@gmail.com  
+[LinkedIn](https://es.linkedin.com/in/javiergonzalezserrano)  
 
 <b>Android Apps</b>  
 
