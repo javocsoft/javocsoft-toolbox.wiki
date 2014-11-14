@@ -163,8 +163,9 @@ You must follow the following steps:
   1. Prepare AndroidManifest.xml.
   2. Prepare your code.
   3. Use the included GCM Delivery Java classes to send notification under the 
-package es.javocsoft.android.lib.toolbox.gcm.send.
+package es.javocsoft.android.lib.toolbox.gcm.send.  
 
+<b>Note</b>: <i>If your organization has a firewall that restricts the traffic to or from the Internet, you'll need to configure it to allow connectivity with GCM. The ports to open are: 5228, 5229, and 5230. GCM typically only uses 5228, but it sometimes uses 5229 and 5230. GCM doesn't provide specific IPs. It changes IPs frequently.</i>.
 
 ###Configure your application in Google Cloud Console###
 
