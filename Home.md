@@ -1,6 +1,10 @@
 #Index#
 
-* [Facebook Module - Login](#facebook-module---login)
+* Facebook:
+    * [Login](#facebook-module---login)
+    * Share
+    * Application request
+    * Process Application request
 * Google Play Services Modules:
     * [Ads - AdMob](#ads-module)
     * [GCM - Google Cloud Messaging](#google-cloud-messaging-gcm-module)
@@ -12,20 +16,22 @@
 * [Media Scanner Notifier](#media-scanner-notifier) - MediaScannerNotifier.java. Allows to tell Android about an image so it appears in the gallery.
 * [Unzipper](#unzipper) - Unzipper.java. Allows to unzip a zipped file.
 
-##Facebook Module - Login##
+##Facebook##
 
-###Useful links###
+###FB - Login###
+
+####Useful links####
 * [Facebook Login](https://developers.facebook.com/docs/android/login-with-facebook/v2.1)  
 * [Facebook - Getting Started](https://developers.facebook.com/docs/android/getting -started/)  
 * [Facebook Permissions](https://developers.facebook.com/docs/facebook-login/permissions/v2.1)  
 
-###Create Facebook Application###
+####Create Facebook Application####
 
 Create your Application in the Facebook developer portal at https://developers.facebook.com/, configure it properly. Save the facebook application id.
 
-###Prepare your application###
+####Prepare your application####
 
-####Edit AndroidManifest.xml####
+#####Edit AndroidManifest.xml#####
 
 Add in the "application" XML tag the following:
 
@@ -36,11 +42,11 @@ And before the "application" XML tag the required permissions:
 
     <uses-permission android:name="android.permission.INTERNET"/>  
 
-####Set your Facebook Application id####
+#####Set your Facebook Application id#####
 
 In your "strings.xml" file add a new string called "fb_app_id" containing the id of the application in Facebook Developer portal <https://developers.facebook.com/>.
 
-####Decide where to put the Facebook Login in your Activity####
+#####Decide where to put the Facebook Login in your Activity#####
 
 Paste the layout code bellow in your activity layout where you want it:
 
@@ -50,20 +56,58 @@ Paste the layout code bellow in your activity layout where you want it:
           android:layout_height="wrap_content"          
           tools:layout="@layout/fragment_fb_logn" />
 
-####Iniitialize the Facebook Login Button####
+#####Iniitialize the Facebook Login Button#####
 
 To do so you must:
 
+Prepare facebook Event listeners:  
+
 * Create a login action listener by creating a class extending FacebookLoginFragment.OnLoginActionCallback, implementing the required methods.
 * Create a logout action listener by creating a class extending FacebookLoginFragment.OnLogoutActionCallback, implementing the required methods.
-* Add in your Activity's onCreate:
 
-    FragmentManager fragmentManager = getSupportFragmentManager();
-    FacebookLoginFragment fbLoginFragment = (FacebookLoginFragment)    
-    fragmentManager.findFragmentById(R.id.fbLoginFragment);
-    fbLoginFragment.initialize("public_profile,email", <login_action_listener>, <logout_action_listener>);
+Now, add in your Activity's onCreate:  
+
+    FragmentManager fragmentManager = getSupportFragmentManager();  
+    FacebookLoginFragment fbLoginFragment = (FacebookLoginFragment)fragmentManager.findFragmentById(R.id.fbLoginFragment);
+    fbLoginFragment.initialize("public_profile,email", login_action_listener, logout_action_listener);
 
 Whenever you need to show the Facebook Login button follow this step.
+
+
+### FB - Share###
+
+<b>Note</b>:<i>To share, <b>a valid active Facebook logged session must exists</b>, use the this library Facebook Login procedure to get a valid session. See [Facebook Login](#facebook-module---login)</i>.  
+
+The steps once we have a valid session are:  
+
+####Decide where to put the Facebook Share in your Activity####
+
+Paste the layout code bellow in your activity layout where you want it:
+
+    <fragment android:id="@+id/fbShareFragment"
+          android:name="es.javocsoft.android.lib.toolbox.facebook.FacebookShareFragment"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content" 
+          tools:layout="@layout/fragment_fb_share" />
+
+####Iniitialize the Facebook Share Button####
+
+To do so you must:
+
+Prepare Facebook Event listeners:  
+
+* Create a login action listener by creating a class extending OnLoginActionCallback, implementing the required methods.
+* Create a logout action listener by creating a class extending OnLogoutActionCallback, implementing the required methods.
+* Create a sucess share action listener by creating a class extending OnShareSuccessActionCallback, implementing the required methods.
+* Create a fail share action listener by creating a class extending OnShareFailActionCallback, implementing the required methods.
+* Create a cancel share action listener by creating a class extending OnShareCancelledActionCallback, implementing the required methods.  
+
+Now, add in your Activity's onCreate:
+
+    FragmentManager fragmentManager = getSupportFragmentManager();  
+    FacebookShareFragment fbShareFragment = (FacebookShareFragment)fragmentManager.findFragmentById(R.id.fbShareFragment);  
+    fbShareFragment.initialize("app_Name", "some_caption", "some_description", "some_link", "some_picture_url", login_action_listener, logout_action_listener, share_sucess_listener, share_fail_listener, share_cancel_listener);
+
 
 ##Ads Module##
 
