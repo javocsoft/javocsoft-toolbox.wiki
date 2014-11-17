@@ -2,7 +2,7 @@
 
 * Facebook:
     * [Login](#facebook-module---login)
-    * Share
+    * [Share](#fb---share)
     * Application request
     * Process Application request
 * Google Play Services Modules:
