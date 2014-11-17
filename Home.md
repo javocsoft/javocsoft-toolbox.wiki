@@ -18,7 +18,7 @@
 
 ##ToolBox##
 
-Is the main class of the library. It contains a large set of useful methods when programming for Android. The utility methods are ordered for functionalities:
+Is the main class of the library. It contains a large set of useful methods when programming for Android. The utility methods are ordered by functionalities:
 
 * Storage
 * System
