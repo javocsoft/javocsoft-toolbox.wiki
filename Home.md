@@ -1,5 +1,6 @@
 #Index#
 
+* ToolBox
 * Facebook:
     * [Login](#fb---login)
     * [Share](#fb---share)    
@@ -13,6 +14,39 @@
     * [CMT Info Helper](#cmt-info-helper) - CMTInfoHelper.java. Allows to know the owner company of a given short-number.
 * [Media Scanner Notifier](#media-scanner-notifier) - MediaScannerNotifier.java. Allows to tell Android about an image so it appears in the gallery.
 * [Unzipper](#unzipper) - Unzipper.java. Allows to unzip a zipped file.
+
+
+##ToolBox##
+
+Is the main class of the library. It contains a large set of useful methods when programming for Android. The utility methods are ordered for functionalities:
+
+* Storage
+* System
+* Media
+* Web
+* View
+* Share
+* Screen
+* Preferences
+* Powersaving
+* Notifications
+* Net
+* Media
+* Market 
+* IO
+* Graphics
+* Font
+* Dialogs
+* Device
+* Crypto
+* Application
+* Application Information
+* Analytics 
+* AdMob
+* Activity
+
+To locate a method just use ToolBox.functionality_method().
+
 
 ##Facebook##
 
