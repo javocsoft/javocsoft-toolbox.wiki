@@ -1,10 +1,8 @@
 #Index#
 
 * Facebook:
-    * [Login](#facebook-module---login)
-    * [Share](#fb---share)
-    * Application request
-    * Process Application request
+    * [Login](#fb---login)
+    * [Share](#fb---share)    
 * Google Play Services Modules:
     * [Ads - AdMob](#ads-module)
     * [GCM - Google Cloud Messaging](#google-cloud-messaging-gcm-module)
@@ -76,7 +74,7 @@ Whenever you need to show the Facebook Login button follow this step.
 
 ### FB - Share###
 
-<b>Note</b>:<i>To share, <b>a valid active Facebook logged session must exists</b>, use the this library Facebook Login procedure to get a valid session. See [Facebook Login](#facebook-module---login)</i>.  
+<b>Note</b>:<i>To share, <b>a valid active Facebook logged session must exists</b>, use the this library Facebook Login procedure to get a valid session. See [Facebook Login](#fb---login)</i>.  
 
 The steps once we have a valid session are:  
 
@@ -107,7 +105,6 @@ Now, add in your Activity's onCreate:
     FragmentManager fragmentManager = getSupportFragmentManager();  
     FacebookShareFragment fbShareFragment = (FacebookShareFragment)fragmentManager.findFragmentById(R.id.fbShareFragment);  
     fbShareFragment.initialize("app_Name", "some_caption", "some_description", "some_link", "some_picture_url", login_action_listener, logout_action_listener, share_sucess_listener, share_fail_listener, share_cancel_listener);
-
 
 ##Ads Module##
 
