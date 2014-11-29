@@ -418,7 +418,7 @@ And in "application" XML tag the following:
 
 ####Analytics Configuration file####
 
-Create the Analytics configuration file in a folder called "<b>app_tracker.xml</b>" under your "res" folder containing:
+Create the Analytics configuration file "<b>app_tracker.xml</b>" in a folder called "xml" (create it if does not exists) under your "res" folder. Paste the text bellow, replacing "ga_trackingId" value with your analytics tracking code:
 
     <?xml version="1.0" encoding="utf-8"?>
     <resources>
@@ -453,7 +453,12 @@ You can test easily if all the system is well mounted by executing from the shel
 
 ####Execute something when Campign data is received####
 
-You can also do something with the received campaign info. To do so, just create a class that extends CustomCampaignTrackingReceiver.OnProcessCampaignDataCallback and implement the class methods.
+You can also do something with the received campaign info. To do so, just create a class that extends CustomCampaignTrackingReceiver.OnProcessCampaignDataCallback and implement the class methods. Set an instance of your class in "onCreate()" method of your application main activity:
+
+    //Your analytics campaign custom class callback
+    AnalyticsCampaignCallback analyticsCampaignCallback = new AnalyticsCampaignCallback();
+    //Set your callback to the campaign analytics tracker.
+    CustomCampaignTrackingReceiver.onCampaignInfoReceivedCallback = analyticsCampaignCallback;
 
 ###Tracking of application events in Analytics###
 
