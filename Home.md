@@ -215,7 +215,12 @@ Simply, use::
 
 It is quite easy, just put this line when you want it:
 
-    AdInterstitial.getInstance().requestInterstitial("<your_admob_interstitial_id>", this);
+    AdInterstitial.getInstance().requestInterstitial("<your_admob_interstitial_id>", this, null);
+
+It is possible also to set an interstitial click listener to be able to do something when user clicks on an interstitial ad. To achieve this just create a class that implements InterstitialAdsListener.OnInterstitialClickCallback. Implement the required methods and pass an instance of it to the interstitial call:
+
+    InterstitialClickCallback interstitialClickcallback = new InterstitialClickCallback();
+    AdInterstitial.getInstance().requestInterstitial("<your_admob_interstitial_id>", this, interstitialClickcallback);
 
 ####Notes####
 
