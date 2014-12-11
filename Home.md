@@ -428,7 +428,7 @@ Create the Analytics configuration file "<b>app_tracker.xml</b>" in a folder cal
     <?xml version="1.0" encoding="utf-8"?>
     <resources>
         <!--  The following value should be replaced with correct property id. -->
-        <string name="ga_trackingId">UA-56430215-1</string>
+        <string name="ga_trackingId">UA-XXXXXXXX-X</string>
 
         <integer name="ga_sessionTimeout">300</integer>
         <bool name="ga_autoActivityTracking">true</bool>
