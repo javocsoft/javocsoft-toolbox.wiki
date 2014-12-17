@@ -327,7 +327,7 @@ Declare these variables in your Main class:
     //GCM Module -------------------------------------------------------------------------------
     private NotificationModule notificationModule;
     private CustomNotificationReceiver notReceiver;
-    private final String gcmAppSenderId = "749614828866";
+    private final String gcmAppSenderId = "<gcm_project_id>";
     //END GCM Notification Module --------------------------------------------------------------
 
 Put in method onCreate() the following:
