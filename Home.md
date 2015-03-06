@@ -412,6 +412,7 @@ Add before "application" XML tag the required permissions:
 And in "application" XML tag the following:
 
      <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version" />
+     <meta-data android:name="com.google.android.gms.analytics.globalConfigResource" android:resource="@xml/global_tracker"/>
      <meta-data android:name="com.google.android.gms.analytics.globalConfigResource" android:resource="@xml/app_tracker"/>
 
      <service android:name="com.google.android.gms.analytics.CampaignTrackingService" />
@@ -421,9 +422,38 @@ And in "application" XML tag the following:
         </intent-filter>
      </receiver>
 
-####Analytics Configuration file####
+####Analytics Configuration files####
 
-Create the Analytics configuration file "<b>app_tracker.xml</b>" in a folder called "xml" (create it if does not exists) under your "res" folder. Paste the text bellow, replacing "ga_trackingId" value with your analytics tracking code:
+First, create the Analytics global configuration file "<b>global_tracker.xml</b>" in a folder called "xml" (create it if does not exists) under your "res" folder. Paste the text bellow:
+
+    <?xml version="1.0" encoding="utf-8"?>
+    <resources>
+        <!-- 
+    	This is the global analytics configuration. Required.
+    	(it is set in the AndroidManifest.xml)
+    	
+    	See:
+    		https://developers.google.com/analytics/devguides/collection/android/v4/
+    		https://developer.android.com/reference/com/google/android/gms/analytics/GoogleAnalytics.html
+        -->
+     
+        <integer name="ga_sessionTimeout">300</integer>
+        <!-- Enable automatic Activity measurement -->
+        <bool name="ga_autoActivityTracking">true</bool>
+        <bool name="ga_reportUncaughtExceptions">true</bool>
+    
+        <!-- Frequency of automatic dispatch (in seconds). Default is 1800 -->
+        <integer name="ga_dispatchPeriod">60</integer>
+        <string name="ga_logLevel">verbose</string>
+        <!-- Toggles dry run mode. In dry run mode, the normal code paths are executed 
+    	locally, but hits are not sent to Google Analytics servers. This is useful 
+    	for debugging calls to the Google Analytics SDK without polluting recorded data.
+        -->
+        <bool name="ga_dryRun">false</bool>
+    
+    </resources>
+
+Second, create the application Analytics configuration file "<b>app_tracker.xml</b>" in the same folder called "xml" (create it if does not exists) under your "res" folder. Paste the text bellow, replacing "ga_trackingId" value with your analytics tracking code:
 
     <?xml version="1.0" encoding="utf-8"?>
     <resources>
@@ -431,8 +461,8 @@ Create the Analytics configuration file "<b>app_tracker.xml</b>" in a folder cal
         <string name="ga_trackingId">UA-XXXXXXXX-X</string>
 
         <integer name="ga_sessionTimeout">300</integer>
-        <bool name="ga_autoActivityTracking">true</bool>
-        <bool name="ga_reportUncaughtExceptions">true</bool>
+        <!-- Enable automatic Activity measurement -->
+        <bool name="ga_autoActivityTracking">true</bool>        
 
         <!-- The screen names that will appear in reports -->
         <screenName name="es.javocsoft.basetestapp.MainActivity">MainActivity</screenName>
@@ -468,7 +498,7 @@ You can also do something with the received campaign info. To do so, just create
 
 ###Tracking of application events in Analytics###
 
-In the activity that you want to track, put in onStart():
+If you declined to use the auto-tracking by setting "ga_autoActivityTracking" to FALSE, in the activity that you want to track, put in onStart():
 
      GoogleAnalytics.getInstance(this).reportActivityStart(this);
 
