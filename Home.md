@@ -167,7 +167,7 @@ And before "application" XML tag the required permissions:
 
 ####Create a Fragment extending AdFragment and set your AdMob Banner Id####
 
-Create a class called for example "your.package.MyAdsFragment" and modify the onCreateView() method:
+Create a class called for example "your.package.MyAdsFragment" extending es.javocsoft.android.lib.toolbox.ads.AdFragment and modify the onCreateView() method:
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
