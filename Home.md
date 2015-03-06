@@ -448,7 +448,8 @@ You can test easily if all the system is well mounted by executing from the shel
 
      adb shell am broadcast
                   -a com.android.vending.INSTALL_REFERRER
-                  -n es.javocsoft.basetestapp/es.javocsoft.basetestapp.CustomCampaignTrackingReceiver
+                  -n es.javocsoft.basetestapp
+                         /es.javocsoft.android.lib.toolbox.analytics.CustomCampaignTrackingReceiver
                   --es "referrer" "utm_source%3Dfacebook%26utm_medium%3Dbanner%26utm_content%3Dbanner1%26utm_campaign%3DcampaignOne"
 
 ..if the test goes well an output like this should be seen:
