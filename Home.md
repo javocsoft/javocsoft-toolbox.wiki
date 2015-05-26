@@ -14,6 +14,7 @@
     * [CMT Info Helper](#cmt-info-helper) - CMTInfoHelper.java. Allows to know the owner company of a given short-number.
 * [Media Scanner Notifier](#media-scanner-notifier) - MediaScannerNotifier.java. Allows to tell Android about an image so it appears in the gallery.
 * [Unzipper](#unzipper) - Unzipper.java. Allows to unzip a zipped file.
+* Android SQLite
 
 
 ##ToolBox##
