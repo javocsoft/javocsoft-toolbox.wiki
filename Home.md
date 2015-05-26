@@ -578,3 +578,157 @@ Use this class to unzip a file.
     //Unzip      
     Unzipper d = new Unzipper(zipFile, unzipLocation, true);
     d.unzip();
+
+##Android SQLite##
+
+Use this set of classes to work with SQLite in Android.
+
+###Usage##
+
+It is quite simple:
+
+    1.- Think about your schema and create classes extending base class DBTable.java for each table you have or need. Each class must have your table fields.
+    2.- Create a class extending DBSQLite class. This class will have your database creation DDL and database versions upgrade scripts.
+    3.- Create a class extending DBHelper.java. DBHelper class is a class that contains a set of common operations that you can use in your own extending class. Put in this class also any custom method for your needs.
+    4.- Initialize your database and open it.
+    5.- Do any usage of it and when you do not need it, close it.
+
+
+###Examples###
+
+A table class:
+
+    import es.javocsoft.android.lib.toolbox.db.DBTable;
+    
+    public class Item extends DBTable {
+
+	public Integer id;
+	public String name;
+	public Integer inStore;
+	public Integer enabled;
+	
+	
+	public Item(String tableName) {
+		super(tableName);		
+	}
+    }
+
+
+import android.content.Context;
+import android.database.sqlite.SQLiteDatabase;
+import es.javocsoft.android.lib.toolbox.db.DBSQLite;
+
+public class DatabaseSQLite extends DBSQLite {
+	
+
+	public DatabaseSQLite(Context context, String dbName, int dbVersion) {
+		super(context, dbName, dbVersion);		
+	}
+	
+
+	@Override
+	public void doOnCreate(SQLiteDatabase db) {
+		//TABLES
+		db.execSQL("CREATE TABLE store (id INTEGER PRIMARY KEY, name VARCHAR(255), inStore INTEGER, enabled TINYINT(1))");
+		
+		//INDEXES
+		db.execSQL("CREATE INDEX store_id_idx ON store (id)");
+	}
+
+	@Override
+	public void doOnUpgrade(SQLiteDatabase db) {
+		// TODO Auto-generated method stub
+		
+	}
+}
+
+
+import android.database.Cursor;
+import es.javocsoft.android.lib.toolbox.db.DBHelper;
+import es.javocsoft.android.lib.toolbox.db.DBTable;
+
+
+public class DatabaseHelper extends DBHelper<DatabaseSQLite> {
+
+	
+	public DatabaseHelper(DatabaseSQLite mDbHelper) {
+		super(mDbHelper);		
+	}
+
+	
+	public int insertItem(Item item) {		
+		return insert(item, null);
+	}
+	
+	public Item getItem(int id){
+		Item item = null;
+		
+		Cursor c = get("store", DBTable.getColumnsAsArray(Item.class), "id=" + id, null, null, null, null, null);
+		if(c.moveToFirst()) {
+			item = new Item("store");
+			item.id = c.getInt(c.getColumnIndex("id"));
+			item.name = c.getString(c.getColumnIndex("name"));
+			item.inStore = c.getInt(c.getColumnIndex("inStore"));
+			item.enabled = c.getInt(c.getColumnIndex("enabled"));
+		}
+		c.close();
+		
+		return item;
+	}
+	
+
+}
+
+
+
+
+
+//Initialize your Database
+DatabaseSQLite myDB = new DatabaseSQLite(getApplicationContext(), "MYDB", 1);
+//Create/upgrade the database
+DatabaseHelper mDatabaseHelper = new DatabaseHelper(myDB);
+
+//Open it
+mDatabaseHelper.open();
+
+//Create a new item and insert it		
+Item item1 = new Item("<table>");
+item1.id=1;
+item1.name="item_name_1";
+item1.inStore=1;
+item1.enabled=1;		
+int res = mDatabaseHelper.insertItem(item1);
+
+//Get an item from the database
+Item i = mDatabaseHelper.getItem(1);
+
+//Delete an item
+res = mDatabaseHelper.deleteById("store", "id", 1);
+
+//Check for the deleted item
+//i = mDatabaseHelper.getItem(1); //should return not found
+		
+//Create a new item
+Item item2 = new Item("store");
+item2.id=2;
+item2.name="item_name_2";
+item2.inStore=3;
+item2.enabled=1;		
+res = mDatabaseHelper.insertItem(item2);		
+
+//Get the new item
+i = mDatabaseHelper.getItem(2);
+
+//Delete with conditions
+res = mDatabaseHelper.deleteWhere("store", new String[]{"id"}, new String[]{"2"});
+
+//Delete all of a table
+res = mDatabaseHelper.deleteAll("store");
+
+//Delete using an IN SQL clause.
+//res = mDatabaseHelper.deleteIn("store", "id", new Integer[]{1,2});
+	
+mDatabaseHelper.close();
+
+
+    
