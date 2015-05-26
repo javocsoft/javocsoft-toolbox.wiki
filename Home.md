@@ -586,13 +586,13 @@ Use this set of classes to work with SQLite in Android.
 ###Usage##
 
 It is quite simple:
-
-1.- Think about your schema and create classes extending base class DBTable.java for each table you have or need. Each class must have your table fields.
-2.- Create a class extending DBSQLite class. This class will have your database creation DDL and database versions upgrade scripts.
-3.- Create a class extending DBHelper.java. DBHelper class is a class that contains a set of common operations that you can use in your own extending class. Put in this class also any custom method for your needs.
-4.- Initialize your database and open it.
-5.- Do any usage of it and when you do not need it, close it.
-
+<ol>
+<li>Think about your schema and create classes extending base class DBTable.java for each table you have or need. Each class must have your table fields.
+<li>Create a class extending DBSQLite class. This class will have your database creation DDL and database versions upgrade scripts.
+<li>Create a class extending DBHelper.java. DBHelper class is a class that contains a set of common operations that you can use in your own extending class. Put in this class also any custom method for your needs.
+<li>Initialize your database and open it.
+<li>Do any usage of it and when you do not need it, close it.
+</ol>
 
 ###Examples###
 
