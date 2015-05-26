@@ -14,7 +14,7 @@
     * [CMT Info Helper](#cmt-info-helper) - CMTInfoHelper.java. Allows to know the owner company of a given short-number.
 * [Media Scanner Notifier](#media-scanner-notifier) - MediaScannerNotifier.java. Allows to tell Android about an image so it appears in the gallery.
 * [Unzipper](#unzipper) - Unzipper.java. Allows to unzip a zipped file.
-* Android SQLite
+* [Android SQLite](#Android SQLite) - Allows to use SQLite in your applications.
 
 
 ##ToolBox##
@@ -614,17 +614,17 @@ A table class:
     }
 
 
-import android.content.Context;
-import android.database.sqlite.SQLiteDatabase;
-import es.javocsoft.android.lib.toolbox.db.DBSQLite;
+Your database creation/upgrade class:
 
-public class DatabaseSQLite extends DBSQLite {
-	
+    import android.content.Context;
+    import android.database.sqlite.SQLiteDatabase;
+    import es.javocsoft.android.lib.toolbox.db.DBSQLite;
+
+    public class DatabaseSQLite extends DBSQLite {	
 
 	public DatabaseSQLite(Context context, String dbName, int dbVersion) {
 		super(context, dbName, dbVersion);		
-	}
-	
+	}	
 
 	@Override
 	public void doOnCreate(SQLiteDatabase db) {
@@ -640,22 +640,20 @@ public class DatabaseSQLite extends DBSQLite {
 		// TODO Auto-generated method stub
 		
 	}
-}
+    }
 
+Your database operations helper:
 
-import android.database.Cursor;
-import es.javocsoft.android.lib.toolbox.db.DBHelper;
-import es.javocsoft.android.lib.toolbox.db.DBTable;
+    import android.database.Cursor;
+    import es.javocsoft.android.lib.toolbox.db.DBHelper;
+    import es.javocsoft.android.lib.toolbox.db.DBTable;
 
-
-public class DatabaseHelper extends DBHelper<DatabaseSQLite> {
-
+    public class DatabaseHelper extends DBHelper<DatabaseSQLite> {
 	
 	public DatabaseHelper(DatabaseSQLite mDbHelper) {
 		super(mDbHelper);		
 	}
 
-	
 	public int insertItem(Item item) {		
 		return insert(item, null);
 	}
@@ -675,60 +673,56 @@ public class DatabaseHelper extends DBHelper<DatabaseSQLite> {
 		
 		return item;
 	}
-	
+    }
 
-}
+Once you have all required classes ready, use them like follows:
 
-
-
-
-
-//Initialize your Database
-DatabaseSQLite myDB = new DatabaseSQLite(getApplicationContext(), "MYDB", 1);
-//Create/upgrade the database
-DatabaseHelper mDatabaseHelper = new DatabaseHelper(myDB);
-
-//Open it
-mDatabaseHelper.open();
-
-//Create a new item and insert it		
-Item item1 = new Item("<table>");
-item1.id=1;
-item1.name="item_name_1";
-item1.inStore=1;
-item1.enabled=1;		
-int res = mDatabaseHelper.insertItem(item1);
-
-//Get an item from the database
-Item i = mDatabaseHelper.getItem(1);
-
-//Delete an item
-res = mDatabaseHelper.deleteById("store", "id", 1);
-
-//Check for the deleted item
-//i = mDatabaseHelper.getItem(1); //should return not found
-		
-//Create a new item
-Item item2 = new Item("store");
-item2.id=2;
-item2.name="item_name_2";
-item2.inStore=3;
-item2.enabled=1;		
-res = mDatabaseHelper.insertItem(item2);		
-
-//Get the new item
-i = mDatabaseHelper.getItem(2);
-
-//Delete with conditions
-res = mDatabaseHelper.deleteWhere("store", new String[]{"id"}, new String[]{"2"});
-
-//Delete all of a table
-res = mDatabaseHelper.deleteAll("store");
-
-//Delete using an IN SQL clause.
-//res = mDatabaseHelper.deleteIn("store", "id", new Integer[]{1,2});
-	
-mDatabaseHelper.close();
-
-
+    //Initialize your Database
+    DatabaseSQLite myDB = new DatabaseSQLite(getApplicationContext(), "MYDB", 1);
+    //Create/upgrade the database
+    DatabaseHelper mDatabaseHelper = new DatabaseHelper(myDB);
+    
+    //Open it
+    mDatabaseHelper.open();
+    
+    //Create a new item and insert it		
+    Item item1 = new Item("<table>");
+    item1.id=1;
+    item1.name="item_name_1";
+    item1.inStore=1;
+    item1.enabled=1;		
+    int res = mDatabaseHelper.insertItem(item1);
+    
+    //Get an item from the database
+    Item i = mDatabaseHelper.getItem(1);
+    
+    //Delete an item
+    res = mDatabaseHelper.deleteById("store", "id", 1);
+    
+    //Check for the deleted item
+    i = mDatabaseHelper.getItem(1); //should return not found
+    		
+    //Create a new item
+    Item item2 = new Item("store");
+    item2.id=2;
+    item2.name="item_name_2";
+    item2.inStore=3;
+    item2.enabled=1;		
+    res = mDatabaseHelper.insertItem(item2);		
+    
+    //Get the new item
+    i = mDatabaseHelper.getItem(2);
+    
+    //Delete with conditions
+    res = mDatabaseHelper.deleteWhere("store", new String[]{"id"}, new String[]{"2"});
+    
+    //Delete all of a table
+    res = mDatabaseHelper.deleteAll("store");
+    
+    //Delete using an IN SQL clause.
+    //res = mDatabaseHelper.deleteIn("store", "id", new Integer[]{1,2});
+    	
+    mDatabaseHelper.close();
+    
+As you can see, it is quite easy.
     
