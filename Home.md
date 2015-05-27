@@ -32,6 +32,7 @@ Is the main class of the library. It contains a large set of useful methods when
 * Powersaving
 * Notifications
 * Net
+* Intent
 * Media
 * Market 
 * IO
