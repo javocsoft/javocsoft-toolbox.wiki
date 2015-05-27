@@ -48,6 +48,46 @@ Is the main class of the library. It contains a large set of useful methods when
 
 To locate a method just use ToolBox.functionality_method().
 
+Now the library is adapted to the last Android notification creation API so is possible to get notifications with a progress bar or with custom actions.
+
+<b>Notification with Progress Bar</b><br>
+Only for Android 4.0+ (API Level 14+). Determinate or indeterminate can be used. A runnable class does operations while informing to the notification about its progress. The class <b>NotificationProgressBarRunnable</b> must be extended to create a progress bar notification. Once runnable finishes, a text can be shown and notification can then be discarded. An example implementation: 
+
+
+    public static class NotificationProgressBarDeterminateImpl extends ToolBox.NotificationProgressBarRunnable {
+    	@Override
+    	protected void doTask() {
+    		for (int i = 0; i <= 100; i+=5) {
+                try {
+                    Thread.sleep(5*1000);
+                    //pBarProgress=i;
+                    //notify(pBarProgress);
+                } catch (InterruptedException e) {
+                    Log.d(NotificationModule.TAG, "sleep failure");
+                }                
+    		}			
+    		notifyFinish(null);
+    	}
+    }
+
+<b>Notification with Custom Actions</b><br>
+For Android 4.1+ (API Level 16+). If set, such actions will be presented in the notification. <b>Remember</b> that to close the notification after action is clicked, you should use the "notifyID" parameter and set it as an extra of your action to be able to close the notification from your application.<br><br>
+
+    PackageManager manager = context.getPackageManager();<br>
+    Intent intent = manager.getLaunchIntentForPackage("<app_package>");<br>
+    intent.addCategory(Intent.CATEGORY_LAUNCHER);<br>
+    PendingIntent pIntent = PendingIntent.getActivity(this, 0, intent, 0);<br><br>
+
+    Action action = new Action(R.drawable.ic_lib, getString(R.string.app_name), pIntent);<br>
+    action.getExtras().putInt("NOTIFICATION_ID", "<not_id>");
+
+Then, in the opened application:
+
+    NotificationManager manager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+    manager.cancel(getIntent().getIntExtra(NOTIFICATION_ID, -1));
+
+to cancel the notification.
+
 
 ##Facebook##
 
