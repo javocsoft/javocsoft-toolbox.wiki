@@ -23,6 +23,7 @@ Is the main class of the library. It contains a large set of useful methods when
 
 * Storage
 * System
+* Animation
 * Media
 * Web
 * View
