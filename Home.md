@@ -8,6 +8,7 @@
     * [Ads - AdMob](#ads-module)
     * [GCM - Google Cloud Messaging](#google-cloud-messaging-gcm-module)
     * [Campañas de Google Analytics v4](#google-analytics-campaigns--tracking)
+    * [Drive](#google-drive)
 * SMS related:
     * [SMS Observer](#sms-observer) - SMSObserver.java. Allows to be aware of sent/received SMS messages.
     * [CMT Short-number Information]() - CMTShortNumberInformation.java. Allows to know if a short number or text comes from a  Premium/Subscription service and its price. 
@@ -514,7 +515,7 @@ Second, create the application Analytics configuration file "<b>app_tracker.xml<
 
 You can generate a campaign URL by using the Google provide tool [Google Campaign URL Tool](https://developers.google.com/analytics/devguides/collection/android/v4/campaigns?hl=es#google-play-url-builder>)
 
-####Testing###
+####Testing####
 
 You can test easily if all the system is well mounted by executing from the shell or prompt:
 
@@ -563,6 +564,83 @@ And finally, in onStop():
 [Analytics Protocol Parameters Reference](https://developers.google.com/analytics/devguides/collection/protocol/v1/parameters)  
 [Issues](https://code.google.com/p/analytics-issues/issues/list?q=label:Component-MobileTracking)  
      
+##Google Drive##
+
+Now your applications can store data in the Cloud through <b>Google Drive</b> storage. This is quite useful to be able for example, to recover the user configuration or some files if the application is unninstalled and installed again. Library also allows to store this data in the "application folder" in the cloud, a place that can not be tampered.
+
+###Set-Up the Drive module###
+
+####1. Authorize your application to use Google Drive API####
+
+See <a href="https://developers.google.com/drive/android/auth">Google Drive API AUTH</a> to know how to achieve this step.
+
+####2. Get an instance of TBDrive Library Google Drive object####
+
+TBDrive is a singleton so save this call somewehere and call it whenever you need to do something with Google Drive. A goo place to get the instance of TBDrive could be in the onCreate() method of your activity.
+
+    TBDrive.getInstance(this, 
+        new TBDriveConnectionFailureListener(getApplicationContext()), 
+        new TBDriveConnectionListener(getApplicationContext()),
+        new TBDriveConnectionSuspendedListener(getApplicationContext()));
+
+The callbacks TBDriveConnectionFailureListener, TBDriveConnectionListener and TBDriveConnectionSuspendedListener extend TBDriveConnectionCallback. This allows to trigger something when connection is done, fails or is suspended. You can leave them null if not required but at least a TBDriveConnectionListener should be used to check if connection is successfully done or not.
+
+####3. Configure onPause()####
+
+Add to your activity onPause() a call to TBDrive.drive_onPause().
+
+####4. Configure your Activity's onActivityResult()####
+
+Add in your Activity's onActivityResult the call to TBDrive.drive_checkForResolutionResult(). This allows to log-in in Google Drive if the user still has not granted the access to the application to its Google Drive.
+
+####5. Connect to Google Drive####
+
+Call TBDrive.drive_connect() to connect with Google Drive. A good place could be onStart() of your activity. To disconnect from Drive use TBDrive.drive_disconnect().
+
+###Usage###
+
+There is a set of methods to operate with Google Drive. These methods can be done in a synchronous way or asynchrnously.
+<ul>
+<li><b>Synchronous</b>, the call to a method does not end until the operation with Google Drive is done.</li>
+<li><b>Asynchronous</b>, the operation needs a callback. This callback will be triggered when operation finishes to let you do your stuff. See the package es.javocsoft.android.lib.toolbox.drive.callback for a list of available callbacks to implement.
+</ul>
+
+The module allows you to:
+
+<ul>
+ <li>Create a file (<i>with the posibility of creating it in the secure application folder</i>).</li>
+ <li>Search for files.</li>
+ <li>Get a file given its name or title</li>
+ <li>Get the file contents.</li>
+ <li>Pin a file (<i>this makes Google Drive to store a copy of its metadata locally in the Device</i>).</li>
+ <li>Trash/Un-trash a file.</li>
+ <li>Be notified when a file changes (<i>see TBDrive#addFileChangeListener() and TBChangeListener.java</i>)</li>
+ <li>Subscribe to file changes (<i>notifications are received even if the application is not running. See TBDrive#subscribeToFile() and TBDriveEventService.java</i>).</li>
+ <li>Commit/Discard changes to a file (<i>also be notified when Google Drive servers finish applying changes, see TBDriveEventService.java</i>)</li>
+ <li>Get file contents as an String.</li>
+ <li>Append/Replace text to a file.</li>
+ <li>Get a DriveFile object from an encoded DriveId string.</li>
+</ul>
+
+<b>Notes</b>
+
+When subscribing to changes in a file or when we want Google Drive to notify us whenever finishes applying changes in the remote data, we need to add:
+
+    <service android:name=".TBDriveEventListener" android:exported="true">
+        <intent-filter>
+            <action android:name="com.google.android.gms.drive.events.HANDLE_EVENT"/>
+        </intent-filter>
+    </service>
+
+...where TBDriveEventListener is a class that must extends TBDriveEventService.java.
+
+###Useful Links###
+
+For more information, see: 
+
+[Google Drive API](https://developers.google.com/drive/android/intro)<br>
+[Google Drive API Reference](https://developers.google.com/android/reference/com/google/android/gms/drive/package-summary)
+
 
 ##SMS Observer##
 
