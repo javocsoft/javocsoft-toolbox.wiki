@@ -860,10 +860,7 @@ To connect with an application messenger service and send message use the class 
 
 To have a messenger service in your app follow these steps:
 
-* Create the messenger service message handler by extending the class MessengerIncomingHandler.java.
-* Implement the method doWork(Message msg) of MessengerIncomingHandler.java.
-* Create your messenger service by extending MessengerService.java.
-* Implement the method getMessageIncomingHandler().
+First <b>create the messenger service message handler</b> by extending the class MessengerIncomingHandler.java and implement the method "doWork(Message msg)" of MessengerIncomingHandler.java:
 
     public class MyMessengerIncomingHandler extends MessengerIncomingHandler {
         //Messenger WHAT possible values
@@ -885,12 +882,24 @@ To have a messenger service in your app follow these steps:
         }
     }
 
+Second, <b>create your messenger service</b> by extending MessengerService.java and implement the method "getMessageIncomingHandler()":
+
     public class MyMessengerService extends MessengerService {
         @Override
         protected MessengerIncomingHandler getMessageIncomingHandler() {
             return new MyMessengerIncomingHandler(context);
         }
     }
+
+And third, <b>add the messenger service to your application AndroidManifest.xml</b>.
+
+    <!-- Application messenger -->
+    <service android:name="your.application.package.messenger.MyMessengerService" 
+             android:enabled="true" android:exported="true" >
+        <intent-filter>
+            <action android:name="your.application.package.service.messenger.ACTION_BIND" />
+        </intent-filter>
+    </service>
 
 
     
