@@ -850,4 +850,47 @@ As you can see, it is quite easy.
     
 ##Messenger##
 
+To connect with an application messenger service and send message use the class Mezzenger.java. To use it:
+
+    Mezzenger messenger = new Mezzenger("Inner", getApplicationContext());
+    messenger.connect("application.package.service.ACTION");
+    messenger.sendMessage(MSG_EVT_HI, 0, 0, null);
+
 ##Messenger Service##
+
+To have a messenger service in your app follow these steps:
+
+* Create the messenger service message handler by extending the class MessengerIncomingHandler.java.
+* Implement the method doWork(Message msg) of MessengerIncomingHandler.java.
+* Create your messenger service by extending MessengerService.java.
+* Implement the method getMessageIncomingHandler().
+
+    public class MyMessengerIncomingHandler extends MessengerIncomingHandler {
+        //Messenger WHAT possible values
+        public static final int MSG_EVT_HI = 1000;
+        
+        public MyMessengerIncomingHandler(Context context) {
+            super(context);
+        }
+    
+        @Override
+        protected void doWork(Message msg) {
+            switch (msg.what) {
+                case MSG_EVT_HI:
+                    Log.i(Constants.TAG, "Messenger received: Hi!!");
+                    break;
+                default:
+                    super.handleMessage(msg);
+            }
+        }
+    }
+
+    public class MyMessengerService extends MessengerService {
+        @Override
+        protected MessengerIncomingHandler getMessageIncomingHandler() {
+            return new MyMessengerIncomingHandler(context);
+        }
+    }
+
+
+    
