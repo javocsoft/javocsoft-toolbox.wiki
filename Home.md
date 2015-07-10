@@ -16,7 +16,9 @@
 * [Media Scanner Notifier](#media-scanner-notifier) - MediaScannerNotifier.java. Allows to tell Android about an image so it appears in the gallery.
 * [Unzipper](#unzipper) - Unzipper.java. Allows to unzip a zipped file.
 * [Android SQLite](#android-sqlite) - Allows to use SQLite in your applications.
-
+* Message channel
+    * [Messenger](#messenger)
+    * [Messenger Service](#messenger-service)
 
 ##ToolBox##
 
@@ -703,7 +705,7 @@ Use this class to unzip a file.
 
 Use this set of classes to work with SQLite in Android.
 
-###Usage##
+###Usage###
 
 It is quite simple:
 <ol>
@@ -846,3 +848,6 @@ Once you have all required classes ready, use them like follows:
     
 As you can see, it is quite easy.
     
+##Messenger##
+
+##Messenger Service##
