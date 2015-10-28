@@ -902,5 +902,17 @@ And third, <b>add the messenger service to your application AndroidManifest.xml<
         </intent-filter>
     </service>
 
+##Android 6+ Permissions handle##
 
+Beginning in Android 6.0 (API level 23), users grant permissions to apps while the app is running, not when they install the app. If the device is running Android 5.1 (API level 22) or lower, or the app's targetSdkVersion is 22 or lower, the system asks the user to grant the permissions at install time<br><br>
+
+System permissions are divided into two categories, normal and dangerous (<a href="http://developer.android.com/intl/es/guide/topics/security/permissions.html#normal-dangerous">http://developer.android.com/intl/es/guide/topics/security/permissions.html#normal-dangerous</a>):
+<ul>
+<li>Normal permissions do not directly risk the user's privacy. If your app lists a normal permission in its manifest, the system grants the permission automatically. See the list at <a href="http://developer.android.com/intl/es/guide/topics/security/normal-permissions.html">http://developer.android.com/intl/es/guide/topics/security/normal-permissions.html</a></li>
+<li>Dangerous permissions can give the app access to the user's confidential data. If your app lists a normal permission in its manifest, the system grants the permission automatically. If you list a dangerous permission, the user has to explicitly give approval to your app. If an app requests a dangerous permission listed in its manifest, and the app already has another dangerous permission in the same permission group, the system immediately grants the permission without any interaction with the user</li>
+</ul>
+
+This method checks for permissions to ask to the user to allow them if they are not already granted.<br><br>
+
+See http://developer.android.com/intl/es/training/permissions/index.html
     
