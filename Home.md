@@ -916,7 +916,8 @@ See <a href="http://developer.android.com/intl/es/training/permissions/index.htm
 
 An application prepared for Android 6+ has to be able to deal with these points:
 
-<ul> Start the App:
+<ul> 
+<li>Start the App:</li>
 <li>Ask for permission (showing a message telling why do you need before ask for them)
 <ul>
 <li>Accept -> App runs normally with the service that requires the permissions</li>
@@ -925,13 +926,19 @@ An application prepared for Android 6+ has to be able to deal with these points:
 </li>
 </ul>
 
-* With granted permissions:
-** Start the App -> App runs normally with the service that requires the permissions
+<ul>
+<li>With granted permissions:
+<ul><li>Start the App -> App runs normally with the service that requires the permissions</li></ul>
+</li></ul>
 
-* In a running App with granted permissions:
-** Deny the permissions -> When returning to the App, it Asks for permissions (showing a message telling why do you need before ask for them)
-*** Accept -> App runs normally with the service that requires the permissions
-*** Not accept -> App runs normally without the service that requires the permissions
+<ul>
+<li>In a running App with granted permissions:
+<ul>
+<li>Deny the permissions -> When returning to the App, it Asks for permissions (showing a message telling why do you need before ask for them):
+<ul><li>Accept -> App runs normally with the service that requires the permissions</li>
+<li>Not accept -> App runs normally without the service that requires the permissions</li></ul>
+</li>
+</ul></ul>
 	
 * User denies the permission and marks "Never ask again"
 ** Start the App:
