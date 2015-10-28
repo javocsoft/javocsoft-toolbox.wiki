@@ -19,6 +19,7 @@
 * Message channel
     * [Messenger](#messenger)
     * [Messenger Service](#messenger-service)
+* Android 6+ Permissions handle
 
 ##ToolBox##
 
