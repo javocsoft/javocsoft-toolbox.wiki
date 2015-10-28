@@ -904,15 +904,45 @@ And third, <b>add the messenger service to your application AndroidManifest.xml<
 
 ##Android 6+ Permissions handle##
 
-Beginning in Android 6.0 (API level 23), users grant permissions to apps while the app is running, not when they install the app. If the device is running Android 5.1 (API level 22) or lower, or the app's targetSdkVersion is 22 or lower, the system asks the user to grant the permissions at install time<br><br>
+Beginning in Android 6.0 (API level 23), users grant permissions to apps while the app is running, not when they install the app. If the device is running Android 5.1 (API level 22) or lower, or the app's targetSdkVersion is 22 or lower, the system asks the user to grant the permissions at install time.
 
-System permissions are divided into two categories, normal and dangerous (<a href="http://developer.android.com/intl/es/guide/topics/security/permissions.html#normal-dangerous">http://developer.android.com/intl/es/guide/topics/security/permissions.html#normal-dangerous</a>):
+System permissions are divided into two categories, <b>normal</b> and <b>dangerous</b> (<a href="http://developer.android.com/intl/es/guide/topics/security/permissions.html#normal-dangerous">more info</a>.):
 <ul>
-<li>Normal permissions do not directly risk the user's privacy. If your app lists a normal permission in its manifest, the system grants the permission automatically. See the list at <a href="http://developer.android.com/intl/es/guide/topics/security/normal-permissions.html">http://developer.android.com/intl/es/guide/topics/security/normal-permissions.html</a></li>
-<li>Dangerous permissions can give the app access to the user's confidential data. If your app lists a normal permission in its manifest, the system grants the permission automatically. If you list a dangerous permission, the user has to explicitly give approval to your app. If an app requests a dangerous permission listed in its manifest, and the app already has another dangerous permission in the same permission group, the system immediately grants the permission without any interaction with the user</li>
+<li><b>Normal permissions</b> do not directly risk the user's privacy. If your app lists a normal permission in its manifest, the system grants the permission automatically. See the list <a href="http://developer.android.com/intl/es/guide/topics/security/normal-permissions.html">here</a></li>
+<li><b>Dangerous permissions</b> can give the app access to the user's confidential data. If your app lists a normal permission in its manifest, the system grants the permission automatically. If you list a dangerous permission, the user has to explicitly give approval to your app. If an app requests a dangerous permission listed in its manifest, and the app already has another dangerous permission in the same permission group, the system immediately grants the permission without any interaction with the user</li>
 </ul>
 
-This method checks for permissions to ask to the user to allow them if they are not already granted.<br><br>
+See <a href="http://developer.android.com/intl/es/training/permissions/index.html">Google Developer Permissions</a> to know more about it.
 
-See http://developer.android.com/intl/es/training/permissions/index.html
+An application prepared for Android 6+ has to be able to deal with these points:
+
+* Start the App:
+** Ask for permission (showing a message telling why do you need before ask for them)
+*** Accept -> App runs normally with the service that requires the permissions
+*** Not accept -> App runs normally without the service that requires the permissions
+
+* With granted permissions:
+** Start the App -> App runs normally with the service that requires the permissions
+
+* In a running App with granted permissions:
+** Deny the permissions -> When returning to the App, it Asks for permissions (showing a message telling why do you need before ask for them)
+*** Accept -> App runs normally with the service that requires the permissions
+*** Not accept -> App runs normally without the service that requires the permissions
+	
+* User denies the permission and marks "Never ask again"
+** Start the App:
+*** Show a message to the user about the required permissions (showing a message telling why do you need before ask for them)
+**** Accept. Ask for permissions
+***** Accept -> App runs normally with the service that requires the permissions
+***** Not accept -> App runs normally without the service that requires the permissions
+**** Cancel. App runs normally without the service that requires the permissions
+	
+Android < 6
+
+* Start the App:
+** Do not ask for permissions and runs normally
+
+ToolBox provides methods to checks for permissions and to ask to the user to allow them if they are not already granted.
+
+
     
