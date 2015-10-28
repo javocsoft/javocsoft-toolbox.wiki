@@ -19,7 +19,7 @@
 * Message channel
     * [Messenger](#messenger)
     * [Messenger Service](#messenger-service)
-* Android 6+ Permissions handle
+* Android 6+ Permissions handle (#Android-6+-Permissions-handle)
 
 ##ToolBox##
 
@@ -916,10 +916,10 @@ See <a href="http://developer.android.com/intl/es/training/permissions/index.htm
 
 An application prepared for Android 6+ has to be able to deal with these points:
 
-* Start the App:
-** Ask for permission (showing a message telling why do you need before ask for them)
-*** Accept -> App runs normally with the service that requires the permissions
-*** Not accept -> App runs normally without the service that requires the permissions
+# Start the App:
+# Ask for permission (showing a message telling why do you need before ask for them)
+## Accept -> App runs normally with the service that requires the permissions
+## Not accept -> App runs normally without the service that requires the permissions
 
 * With granted permissions:
 ** Start the App -> App runs normally with the service that requires the permissions
