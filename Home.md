@@ -967,7 +967,9 @@ An application prepared for <b>Android 6+</b> has to be able to deal with these 
 Start the App:
 * Do not ask for permissions and runs normally
 
-<b>ToolBox</b> provides <b>methods to check for permissions</b> <u>allowing us to present to the user an informative dialog and also ask to allow them if they are not already granted</u>. The functions to handle permissions are:
+<b>ToolBox</b> provides <b>methods to check for permissions</b> <u>allowing us to present to the user an informative dialog and also ask to allow them if they are not already granted</u>. <b>ToolBox uses</b> the Android <a href="http://developer.android.com/intl/es/tools/support-library/index.html" target="_blank"><b>Support Library</b></a> for backward Android compatibility.
+
+The functions to handle permissions are:
 
 * permission_askFor
 * permission_checkAskPermissionsresult
