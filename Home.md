@@ -19,7 +19,7 @@
 * Message channel
     * [Messenger](#messenger)
     * [Messenger Service](#messenger-service)
-* [Android 6+ Permissions handle](#Android-6+-Permissions-handle)
+* [Android 6+ Permissions handle](#android-6-permissions-handle)
 
 ##ToolBox##
 
@@ -953,20 +953,34 @@ Android < 6
 * Start the App:
 ** Do not ask for permissions and runs normally
 
-ToolBox provides methods to checks for permissions and to ask to the user to allow them if they are not already granted:
+ToolBox provides methods to check for permissions allowing us to present to the user an informative dialog and also ask to allow them if they are not already granted. The functions to handle permissions are:
 
 * permission_askFor
 * permission_checkAskPermissionsresult
 * permission_isGranted
 * permission_areGranted
 
-(to be explained more...)
-    
-An example of usage. In this case we are going to se the geo-localization service:
+ToolBox also provides a set of permissions packages according with Google permissions group. This makes easy for you to ask for permissions for a service that requires a set of permissions. 
 
-    <!-- before use it, we check if the permissions are already granted. -->
+* PERMISSION_CALENDAR
+* PERMISSION_CAMERA
+* PERMISSION_LOCATION
+* PERMISSION_MICROPHONE
+* PERMISSION_PHONE
+* PERMISSION_SENSORS
+* PERMISSION_SMS
+* PERMISSION_STORAGE
+
+Here is an example of usage. In this case we are going to use the localization service. This service requires two permissions that are not automatically granted (not in Google NORMAL permissions group):
+
+* ACCESS_COARSE_LOCATION
+* ACCESS_FINE_LOCATION
+
+ToolBox has these two permissions in the PERMISSION_LOCATION set. We will use this set to ask for permission to the user:
+
+    <!-- Before use it, we check if the permissions are already granted. -->
     if(!ToolBox.permission_areGranted(TheActivity.this, ToolBox.PERMISSION_LOCATION.keySet())) {
-        //Permissions need to be granted.
+        //Permissions not yet granted, we need to be ask.
         ToolBox.permission_askFor(TheActivity.this, ToolBox.PERMISSION_LOCATION,     
                 ToolBox.PERMISSIONS_REQUEST_CODE_ASK_LOCATION, 
         	getString(R.string.permissions_required_title), 
@@ -975,23 +989,26 @@ An example of usage. In this case we are going to se the geo-localization servic
            	getString(R.string.permissions_location_required_text));
     }else{
          //Permissions are already granted, continue using the localization service...
+         
     }
     
-To handle the permissions ask response, we do the following:
+To handle the permissions ask response, we must do the following:
 
-    <!-- We parse the response -->
+    <!-- This method handles the response -->
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         permissionsLocationGranted = checkAskPermissionsresult(requestCode, permissions, grantResults);
-        Log.i(Constants.TAG, "Location permissions granted? " + ApplicationBase.permissionsLocationGranted);
+        Log.i(Constants.TAG, "Location permissions granted? " + permissionsLocationGranted);
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         
         if(permissionsLocationGranted) {
             //Continue with the usage of the service that needs the permissions...
+            
+        }else{
+            //Do something if required...
         }        
     }
-    
-    <!-- This method checks the response to the permissions ask -->
+
     private boolean checkAskPermissionsresult(int requestCode, String[] permissions, int[] grantResults) {
     	boolean res = false;   
         if(requestCode == ToolBox.PERMISSIONS_REQUEST_CODE_ASK_LOCATION) {
@@ -1002,5 +1019,9 @@ To handle the permissions ask response, we do the following:
     	}
     	return res;
     }
+
+Have in mind that every time you use a service o function that requires permissions, you should check the current permissions by using:
+
+    ToolBox.permission_areGranted(TheActivity.this, ToolBox.PERMISSION_LOCATION.keySet());
 
 
