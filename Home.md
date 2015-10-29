@@ -962,3 +962,18 @@ ToolBox provides methods to checks for permissions and to ask to the user to all
 
 (to be explained more...)
     
+An example of usage. In this case we are going to se the geo-localization service:
+
+    <!-- before use it, we check if the permissions are already granted. -->
+    if(!ToolBox.permission_areGranted(TheActivity.this, ToolBox.PERMISSION_LOCATION.keySet())) {
+        //Permissions need to be granted.
+        ToolBox.permission_askFor(TheActivity.this, ToolBox.PERMISSION_LOCATION,     
+                ToolBox.PERMISSIONS_REQUEST_CODE_ASK_LOCATION, 
+        	getString(R.string.permissions_required_title), 
+           	getString(R.string.permissions_button_ok),
+           	getString(R.string.permissions_button_deny),
+           	getString(R.string.permissions_location_required_text));
+    }else{
+         //Permissions are already granted, continue using the localization service...
+    }
+    
