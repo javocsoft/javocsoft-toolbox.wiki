@@ -22,8 +22,8 @@ javocsoft@gmail.com
 [WCTime Web](http://www.wctime.javocsoft.es)<br>
 
 <b>Services</b><br>
-[ShortNumbers Info](http://javocsoft.es/snumber_check.php) API available.<br>
-[Text Sanitizer](http://javocsoft.es/textsanitizer.php) API available<br>
+[ShortNumbers Info](http://javocsoft.es/snumber_check.php) [API available](http://www.javocsoft.es/consulta-de-numeros-cortos-servicios-premium/)<br>
+[Text Sanitizer](http://javocsoft.es/textsanitizer.php) [API available](http://www.javocsoft.es/text-sanitizer-limpia-un-texto-de-palabras-no-deseadas/)<br>
 
 <b>Libraries</b>
 
