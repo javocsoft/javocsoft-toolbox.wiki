@@ -940,14 +940,28 @@ An application prepared for Android 6+ has to be able to deal with these points:
 </li>
 </ul></ul>
 	
-* User denies the permission and marks "Never ask again"
-** Start the App:
-*** Show a message to the user about the required permissions (showing a message telling why do you need before ask for them)
-**** Accept. Ask for permissions
-***** Accept -> App runs normally with the service that requires the permissions
-***** Not accept -> App runs normally without the service that requires the permissions
-**** Cancel. App runs normally without the service that requires the permissions
-	
+<ul>
+ <li>User denies the permission and marks "Never ask again"
+  <ul>
+   <li>Start the App:
+    <ul>
+     <li>Show a message to the user about the required permissions (showing a message telling why do you need before ask for them)
+      <ul>
+       <li>Accept. Ask for permissions
+        <ul>
+         <li>Accept -> App runs normally with the service that requires the permissions</li>
+         <li>Not accept -> App runs normally without the service that requires the permissions</li>
+        </ul>
+       </li>
+       <li>Cancel. App runs normally without the service that requires the permissions</li>
+      </ul>
+     </li>
+    </ul>
+   </li>
+  </ul>
+ </li>
+</ul>
+
 Android < 6
 
 * Start the App:
@@ -1023,5 +1037,4 @@ To handle the permissions ask response, we must do the following:
 Have in mind that every time you use a service o function that requires permissions, you should check the current permissions by using:
 
     ToolBox.permission_areGranted(TheActivity.this, ToolBox.PERMISSION_LOCATION.keySet());
-
 
