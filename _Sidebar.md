@@ -17,6 +17,14 @@ javocsoft@gmail.com
 [WCTime](https://play.google.com/store/apps/details?id=com.crazydevcat.android.wctime)  
 [AirsoftGames](https://play.google.com/store/apps/details?id=org.javocsoft.android.airsoftgames)  
 
+<b>Webs</b>
+[MarcaBlanca](https://marca-blanca.info)
+[WCTime Web](http://www.wctime.javocsoft.es)
+
+<b>Services</b>
+[ShortNumbers Info](http://javocsoft.es/snumber_check.php) API available.
+[Text Sanitizer](http://javocsoft.es/textsanitizer.php) API available
+
 <b>Libraries</b>
 
 [Android Toolbox](https://github.com/javocsoft/javocsoft-toolbox)  
