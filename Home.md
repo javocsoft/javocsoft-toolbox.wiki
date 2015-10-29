@@ -908,17 +908,16 @@ Beginning in Android 6.0 (API level 23), users grant permissions to apps while t
 
 System permissions are divided into two categories, <b>normal</b> and <b>dangerous</b> (<a href="http://developer.android.com/intl/es/guide/topics/security/permissions.html#normal-dangerous">more info</a>.):
 <ul>
-<li><b>Normal permissions</b> do not directly risk the user's privacy. If your app lists a normal permission in its manifest, the system grants the permission automatically. See the list <a href="http://developer.android.com/intl/es/guide/topics/security/normal-permissions.html">here</a></li>
-<li><b>Dangerous permissions</b> can give the app access to the user's confidential data. If your app lists a normal permission in its manifest, the system grants the permission automatically. If you list a dangerous permission, the user has to explicitly give approval to your app. If an app requests a dangerous permission listed in its manifest, and the app already has another dangerous permission in the same permission group, the system immediately grants the permission without any interaction with the user</li>
+<li><b>Normal permissions</b> do not directly risk the user's privacy. If your app lists a normal permission in its manifest, the system grants the permission automatically. See the list <a href="http://developer.android.com/intl/es/guide/topics/security/normal-permissions.html">here</a>.</li>
+<li><b>Dangerous permissions</b> can give the app access to the user's confidential data. If your app lists a normal permission in its manifest, the system grants the permission automatically. If you list a dangerous permission, the user has to explicitly give approval to your app. If an app requests a dangerous permission listed in its manifest, and the app already has another dangerous permission in the same permission group, the system immediately grants the permission without any interaction with the user.</li>
 </ul>
 
 See <a href="http://developer.android.com/intl/es/training/permissions/index.html">Google Developer Permissions</a> to know more about it.
 
-An application prepared for <b>Android 6+</b> has to be able to deal with these points:
+An application prepared for <b>Android 6+</b> has to be able to deal with these use cases:
 
 <ul> 
-<li>Start the App:</li>
-<li>Ask for permission (showing a message telling why do you need before ask for them)
+<li>Start the App. Ask for permission (showing a message telling why do you need before ask for them)
 <ul>
 <li>Accept -> App runs normally with the service that requires the permissions</li>
 <li>Not accept -> App runs normally without the service that requires the permissions</li>
@@ -927,7 +926,7 @@ An application prepared for <b>Android 6+</b> has to be able to deal with these 
 </ul>
 
 <ul>
-<li>With granted permissions:
+<li>With previously granted permissions, start the App:
 <ul><li>Start the App -> App runs normally with the service that requires the permissions</li></ul>
 </li></ul>
 
@@ -935,7 +934,8 @@ An application prepared for <b>Android 6+</b> has to be able to deal with these 
 <li>In a running App with granted permissions:
 <ul>
 <li>Deny the permissions -> When returning to the App, it Asks for permissions (showing a message telling why do you need before ask for them):
-<ul><li>Accept -> App runs normally with the service that requires the permissions</li>
+<ul>
+<li>Accept -> App runs normally with the service that requires the permissions</li>
 <li>Not accept -> App runs normally without the service that requires the permissions</li></ul>
 </li>
 </ul></ul>
@@ -967,14 +967,14 @@ An application prepared for <b>Android 6+</b> has to be able to deal with these 
 Start the App:
 * Do not ask for permissions and runs normally
 
-ToolBox provides methods to check for permissions allowing us to present to the user an informative dialog and also ask to allow them if they are not already granted. The functions to handle permissions are:
+<b>ToolBox</b> provides <b>methods to check for permissions</b> <u>allowing us to present to the user an informative dialog and also ask to allow them if they are not already granted</u>. The functions to handle permissions are:
 
 * permission_askFor
 * permission_checkAskPermissionsresult
 * permission_isGranted
 * permission_areGranted
 
-ToolBox also provides a set of permissions packages according with Google permissions group. This makes easy for you to ask for permissions for a service that requires a set of permissions. 
+<b>ToolBox</b> also <b>provides a set of permissions packages</b> according with Google permissions group. This makes easy for you to ask for permissions for a service that requires a set of permissions. 
 
 * PERMISSION_CALENDAR
 * PERMISSION_CAMERA
@@ -985,7 +985,7 @@ ToolBox also provides a set of permissions packages according with Google permis
 * PERMISSION_SMS
 * PERMISSION_STORAGE
 
-Here is an example of usage. In this case we are going to use the localization service. This service requires two permissions that are not automatically granted (not in Google NORMAL permissions group):
+Here is an <b>example of usage</b>. In this case <i>we are going to use the localization service</i>. This service requires two permissions that are not automatically granted (not in Google NORMAL permissions group):
 
 * ACCESS_COARSE_LOCATION
 * ACCESS_FINE_LOCATION
@@ -1034,7 +1034,6 @@ To handle the permissions ask response, we must do the following:
     	return res;
     }
 
-Have in mind that every time you use a service o function that requires permissions, you should check the current permissions by using:
+<b>Have in mind that every time you use a service o function that requires permissions, you should check the current permissions</b> by using:
 
     ToolBox.permission_areGranted(TheActivity.this, ToolBox.PERMISSION_LOCATION.keySet());
-
