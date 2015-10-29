@@ -904,6 +904,8 @@ And third, <b>add the messenger service to your application AndroidManifest.xml<
 
 ##Android 6+ Permissions handle##
 
+###Description###
+
 Beginning in Android 6.0 (API level 23), users grant permissions to apps while the app is running, not when they install the app. If the device is running Android 5.1 (API level 22) or lower, or the app's targetSdkVersion is 22 or lower, the system asks the user to grant the permissions at install time.
 
 System permissions are divided into two categories, <b>normal</b> and <b>dangerous</b> (<a href="http://developer.android.com/intl/es/guide/topics/security/permissions.html#normal-dangerous">more info</a>.):
@@ -966,6 +968,8 @@ An application prepared for <b>Android 6+</b> has to be able to deal with these 
 
 Start the App:
 * Do not ask for permissions and runs normally
+
+###Usage###
 
 <b>ToolBox</b> provides <b>methods to check for permissions</b> <u>allowing us to present to the user an informative dialog and also ask to allow them if they are not already granted</u>. <b>ToolBox uses</b> the Android <a href="http://developer.android.com/intl/es/tools/support-library/index.html" target="_blank"><b>Support Library</b></a> for backward Android compatibility.
 
