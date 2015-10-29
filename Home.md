@@ -977,3 +977,30 @@ An example of usage. In this case we are going to se the geo-localization servic
          //Permissions are already granted, continue using the localization service...
     }
     
+To handle the permissions ask response, we do the following:
+
+    <!-- We parse the response -->
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        permissionsLocationGranted = checkAskPermissionsresult(requestCode, permissions, grantResults);
+        Log.i(Constants.TAG, "Location permissions granted? " + ApplicationBase.permissionsLocationGranted);
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        
+        if(permissionsLocationGranted) {
+            //Continue with the usage of the service that needs the permissions...
+        }        
+    }
+    
+    <!-- This method checks the response to the permissions ask -->
+    private boolean checkAskPermissionsresult(int requestCode, String[] permissions, int[] grantResults) {
+    	boolean res = false;   
+        if(requestCode == ToolBox.PERMISSIONS_REQUEST_CODE_ASK_LOCATION) {
+                //We could check the permissions in our system
+    		//res = ToolBox.permission_areGranted(SplashActivity.this, Arrays.asList(permissions));    		
+                //We check the returned result. Only returns TRUE if all permissions are granted.
+     		res = ToolBox.permission_checkAskPermissionsresult(permissions, grantResults);
+    	}
+    	return res;
+    }
+
+
