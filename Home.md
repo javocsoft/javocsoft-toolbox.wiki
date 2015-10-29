@@ -914,7 +914,7 @@ System permissions are divided into two categories, <b>normal</b> and <b>dangero
 
 See <a href="http://developer.android.com/intl/es/training/permissions/index.html">Google Developer Permissions</a> to know more about it.
 
-An application prepared for Android 6+ has to be able to deal with these points:
+An application prepared for <b>Android 6+</b> has to be able to deal with these points:
 
 <ul> 
 <li>Start the App:</li>
@@ -962,10 +962,10 @@ An application prepared for Android 6+ has to be able to deal with these points:
  </li>
 </ul>
 
-Android < 6
+<b>Android < 6</b>
 
-* Start the App:
-** Do not ask for permissions and runs normally
+Start the App:
+* Do not ask for permissions and runs normally
 
 ToolBox provides methods to check for permissions allowing us to present to the user an informative dialog and also ask to allow them if they are not already granted. The functions to handle permissions are:
 
