@@ -1006,7 +1006,7 @@ ToolBox has these two permissions in the PERMISSION_LOCATION set. We will use th
         	getString(R.string.permissions_required_title), 
            	getString(R.string.permissions_button_ok),
            	getString(R.string.permissions_button_deny),
-           	getString(R.string.permissions_location_required_text)
+           	getString(R.string.permissions_location_required_text),
                 true,
                 false,
            	null);
