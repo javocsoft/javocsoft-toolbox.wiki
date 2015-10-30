@@ -1035,10 +1035,10 @@ To handle the permissions ask response, we must do the following:
     private boolean checkAskPermissionsresult(int requestCode, String[] permissions, int[] grantResults) {
     	boolean res = false;   
         if(requestCode == ToolBox.PERMISSIONS_REQUEST_CODE_ASK_LOCATION) {
-                //We could check the permissions in our system
-    		//res = ToolBox.permission_areGranted(SplashActivity.this, Arrays.asList(permissions));    		
-                //We check the returned result. Only returns TRUE if all permissions are granted.
-     		res = ToolBox.permission_checkAskPermissionsresult(permissions, grantResults);
+            //We could check the permissions in our system
+    	    //res = ToolBox.permission_areGranted(SplashActivity.this, Arrays.asList(permissions));    		
+            //We check the returned result. Only returns TRUE if all permissions are granted.
+     	    res = ToolBox.permission_checkAskPermissionsresult(permissions, grantResults);
     	}
     	return res;
     }
