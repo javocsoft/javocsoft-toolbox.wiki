@@ -1074,6 +1074,33 @@ Just declare the localization service in your AndroidManifest.xml:
 
 And implement in your application a receiver that listens for the desired events in order to react to them properly. For example:
 
+    public class LocationChangedReceiver extends WakefulBroadcastReceiver { 
+        protected static String TAG = "LocationChangedReceiver"; 
+ 
+        public LocationChangedReceiver() {}
+
+        @Override
+        public void onReceive(Context context, Intent intent) { 
+            Bundle bundle = intent.getExtras(); 
+            if(intent.getAction().equals(LocationService.ACTION_LOCATION_CHANGED)) { 
+                //The ToolBox Location service leaves the location in the extras using
+                //the key LocationService.LOCATION_KEY.
+                Location location = bundle.getParcelable(LocationService.LOCATION_KEY);
+                //Do something
+            }else if(intent.getAction().equals(LocationService.ACTION_LOCATION_GPS_ENABLED)){
+                //Do something
+            }else if(intent.getAction().equals(LocationService.ACTION_LOCATION_GPS_DISABLED)){
+                //Do something
+            }else if(intent.getAction().equals(LocationService.ACTION_LOCATION_SERVICE_STARTED))
+                //Do something 
+            }else if(intent.getAction().equals(LocationService.ACTION_LOCATION_SERVICE_SHUTDOWN)){
+                //Do something
+            }
+        }
+    }
+
+Declaring it in your AndroidManifest.xml:
+
     <receiver android:name="your_application_package.LocationReceiver" android:enabled="true" android:exported="false"/>
       <intent-filter>
           <action  android:name="es.javocsoft.android.lib.toolbox.location.service.intent.action.LOCATION_SERVICE_STARTED"/>
