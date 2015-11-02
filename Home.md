@@ -20,6 +20,7 @@
     * [Messenger](#messenger)
     * [Messenger Service](#messenger-service)
 * [Android 6+ Permissions handle](#android-6-permissions-handle)
+* [Location Service](#location-service)
 
 ##ToolBox##
 
@@ -1046,3 +1047,65 @@ To handle the permissions ask response, we must do the following:
 <b>Have in mind that every time you use a service o function that requires permissions, you should check the current permissions</b> by using:
 
     ToolBox.permission_areGranted(TheActivity.this, ToolBox.PERMISSION_LOCATION.keySet());
+
+
+##Location Service##
+
+###Description###
+
+ToolBox provides a localization service (class) ready to use in a project by declaring it properly in your Androidmanifest.xml. Enabling it makes your application to be aware of any location change even if the application
+is not started.
+
+This service informs to an application about these events:
+<ul>
+ <li><b>LOCATION_SERVICE_STARTED</b>. Intent filter name:  <i>es.javocsoft.android.lib.toolbox.location.service.intent.action.LOCATION_SERVICE_STARTED</i></li>
+ <li><b>LOCATION_SERVICE_SHUTDOWN</b>. Intent filter name: <i>es.javocsoft.android.lib.toolbox.location.service.intent.action.LOCATION_SERVICE_SHUTDOWN</i></li>
+ <li><b>LOCATION_CHANGED</b>. Intent filter name: <i>es.javocsoft.android.lib.toolbox.location.service.intent.action.LOCATION_CHANGED</i></li>
+ <li><b>LOCATION_GPS_ENABLED</b>. Intent filter name: <i>es.javocsoft.android.lib.toolbox.location.service.intent.action.LOCATION_GPS_ENABLED</i></li>
+ <li><b>LOCATION_GPS_ENABLED</b>. Intent filter name: <i>es.javocsoft.android.lib.toolbox.location.service.intent.action.LOCATION_GPS_ENABLED</i></li>
+</ul>
+
+###Usage###
+
+Just declare the localization service in your AndroidManifest.xml:
+
+    <service android:name="es.javocsoft.android.lib.toolbox.location.service.LocationService" 
+             android:label="Location Service" android:enabled="true"/>
+
+And implement in your application a receiver that listens for the desired events in order to react to them properly. For example:
+
+    <receiver android:name="your_application_package.LocationReceiver" 
+          android:enabled="true" android:exported="false"/>
+       <intent-filter>
+          <action                
+      android:name="es.javocsoft.android.lib.toolbox.location.service.intent.action.LOCATION_SERVICE_STARTED"/>
+       <action 
+      android:name="es.javocsoft.android.lib.toolbox.location.service.intent.action.LOCATION_SERVICE_SHUTDOWN"/>
+       <action android:name="es.javocsoft.android.lib.toolbox.location.service.intent.action.LOCATION_CHANGED"/>
+       <action 
+         android:name="es.javocsoft.android.lib.toolbox.location.service.intent.action.LOCATION_GPS_ENABLED"/>
+       <action 
+       android:name="es.javocsoft.android.lib.toolbox.location.service.intent.action.LOCATION_GPS_ENABLED"/>
+        </intent-filter>
+      <receiver/>
+
+
+
+<b>Notes</b><br>
+<ul>
+ <li>The localization service can be customized when starting by setting:
+  <ul>
+    <li>Time between localization changes. Default is 4 seconds (4000 milliseconds).</li>
+    <li>Distance between localization changes. Default is 2 meters.</li>
+  </ul>  
+  To set these values, set them through the service starting intent by using these keys in the bundle:
+  <ul>
+   <li>LOCATION_SERVICE_PARAM_MIN_DISTANCE</li> 
+   <li>LOCATION_SERVICE_PARAM_MIN_TIME</li>
+  </ul>
+ </li> 
+ <li>If service gets stopped, it will automatically run again.</li>
+</ul>
+
+
+
