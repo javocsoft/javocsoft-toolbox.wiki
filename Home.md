@@ -1099,6 +1099,3 @@ And implement in your application a receiver that listens for the desired events
  </li> 
  <li>If service gets stopped, it will automatically run again.</li>
 </ul>
-
-
-
