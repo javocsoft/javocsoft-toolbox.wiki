@@ -1072,6 +1072,21 @@ Just declare the localization service in your AndroidManifest.xml:
     <service android:name="es.javocsoft.android.lib.toolbox.location.service.LocationService" 
              android:label="Location Service" android:enabled="true"/>
 
+And launch it:
+
+    Intent mLocServiceIntent = new Intent(getBaseContext(), LocationService.class);
+    Bundle extras = new Bundle();
+    extras.putInt(LocationService.LOCATION_SERVICE_PARAM_MIN_DISTANCE, 2);
+    extras.putInt(LocationService.LOCATION_SERVICE_PARAM_MIN_TIME, 4000);
+    mLocServiceIntent.putExtras(extras);
+    startService(mLocServiceIntent);
+
+And to stop it, when required:
+
+    Intent mLocServiceIntent = new Intent(getBaseContext(), LocationService.class);
+    stopService(mLocServiceIntent);
+
+
 And implement in your application a receiver that listens for the desired events in order to react to them properly. For example:
 
     public class LocationChangedReceiver extends WakefulBroadcastReceiver { 
